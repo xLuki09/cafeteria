@@ -1,0 +1,78 @@
+// Generates db/seed.sql: a 4-week rotating menu, starting from a given Monday.
+// Usage: node db/generate-seed.mjs [YYYY-MM-DD of first Monday] [number of weeks]
+// Default: the next Monday, 8 weeks (two full rotations).
+import { writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+
+// [name, description, price_cents, category]
+// Each day: 1 main, 1 vegetarian, 1 salad or dessert.
+const rotation = [
+  // Week A
+  [
+    [['Spaghetti Bolognese', 'Hackfleischsauce, Parmesan', 450, 'main'], ['Gemüselasagne', 'Zucchini, Spinat, Béchamel', 450, 'vegetarian'], ['Gemischter Salat', 'Mit Joghurtdressing', 250, 'salad']],
+    [['Hähnchengeschnetzeltes', 'Champignonrahm, Reis', 520, 'main'], ['Käsespätzle', 'Röstzwiebeln, Bergkäse', 480, 'vegetarian'], ['Obstsalat', 'Saisonales Obst', 230, 'dessert']],
+    [['Currywurst', 'Pommes frites', 450, 'main'], ['Linseneintopf', 'Mit Wiener Würstchen oder vegan', 420, 'vegetarian'], ['Karottenrohkost', 'Orange-Honig-Dressing', 230, 'salad']],
+    [['Schweineschnitzel', 'Kartoffelsalat, Zitrone', 550, 'main'], ['Gemüsepfanne', 'Süßkartoffel, Paprika, Kokosmilch', 480, 'vegetarian'], ['Griechischer Salat', 'Feta, Oliven, Gurke', 280, 'salad']],
+    [['Fischstäbchen', 'Kartoffelpüree, Erbsen', 450, 'main'], ['Pfannkuchen', 'Apfelmus, Zimt-Zucker', 400, 'vegetarian'], ['Quarkspeise', 'Mit Beeren', 230, 'dessert']],
+  ],
+  // Week B
+  [
+    [['Chili con Carne', 'Reis, saure Sahne', 480, 'main'], ['Gemüsecurry', 'Kichererbsen, Basmatireis', 450, 'vegetarian'], ['Bohnensalat', 'Rote Zwiebeln, Essig-Öl', 250, 'salad']],
+    [['Rinderroulade', 'Rotkohl, Klöße', 620, 'main'], ['Kartoffelgratin', 'Mit Blattsalat', 480, 'vegetarian'], ['Vanillepudding', 'Mit Kirschen', 230, 'dessert']],
+    [['Hühnerfrikassee', 'Reis, Spargel, Erbsen', 520, 'main'], ['Tomatensuppe', 'Mit Brot', 380, 'vegetarian'], ['Coleslaw', 'Weißkohl, Möhre', 230, 'salad']],
+    [['Frikadellen', 'Kartoffelpüree, Rahmsoße', 480, 'main'], ['Falafel-Bowl', 'Hummus, Tomate, Gurke', 500, 'vegetarian'], ['Caesar Salad', 'Mit Hähnchenstreifen', 320, 'salad']],
+    [['Lachsfilet', 'Dillsoße, Petersilienkartoffeln', 650, 'main'], ['Gnocchi', 'Tomaten-Basilikum-Soße', 450, 'vegetarian'], ['Griesbrei', 'Mit Himbeersoße', 230, 'dessert']],
+  ],
+  // Week C
+  [
+    [['Gulasch', 'Nudeln, Gurkensalat', 520, 'main'], ['Spinat-Ricotta-Tortelloni', 'Tomatensoße', 480, 'vegetarian'], ['Tomaten-Mozzarella', 'Basilikum', 280, 'salad']],
+    [['Pizza Salami', 'Hausgemacht', 450, 'main'], ['Pizza Margherita', 'Hausgemacht', 420, 'vegetarian'], ['Obstsalat', 'Saisonales Obst', 230, 'dessert']],
+    [['Kasseler', 'Sauerkraut, Püree', 560, 'main'], ['Kürbissuppe', 'Kürbiskerne, Brot', 400, 'vegetarian'], ['Rote-Bete-Salat', 'Meerrettich', 250, 'salad']],
+    [['Hähnchenkeule', 'Reis, Gemüse', 500, 'main'], ['Ofengemüse', 'Feta, Kartoffeln', 470, 'vegetarian'], ['Nudelsalat', 'Mais, Paprika', 250, 'salad']],
+    [['Backfisch', 'Remoulade, Kartoffelsalat', 520, 'main'], ['Milchreis', 'Zimt, Apfelkompott', 380, 'vegetarian'], ['Joghurt', 'Mit Honig und Nüssen', 230, 'dessert']],
+  ],
+  // Week D
+  [
+    [['Königsberger Klopse', 'Kapernsoße, Kartoffeln', 520, 'main'], ['Gemüse-Risotto', 'Parmesan', 460, 'vegetarian'], ['Gurkensalat', 'Dill, Joghurt', 230, 'salad']],
+    [['Burger', 'Rindfleisch, Pommes', 580, 'main'], ['Veggie-Burger', 'Bohnenpatty, Pommes', 540, 'vegetarian'], ['Karamellpudding', '', 230, 'dessert']],
+    [['Erbsensuppe', 'Mit Würstchen', 420, 'main'], ['Kartoffelpuffer', 'Apfelmus, Kräuterquark', 450, 'vegetarian'], ['Möhren-Apfel-Salat', '', 230, 'salad']],
+    [['Putengeschnetzeltes', 'Paprikarahm, Nudeln', 520, 'main'], ['Tofu-Wok', 'Gemüse, Reis, Sojasoße', 480, 'vegetarian'], ['Asia-Salat', 'Sesamdressing', 260, 'salad']],
+    [['Bratwurst', 'Sauerkraut, Püree', 480, 'main'], ['Quarkkeulchen', 'Pflaumenmus', 420, 'vegetarian'], ['Obstquark', '', 230, 'dessert']],
+  ],
+];
+
+function nextMonday(from = new Date()) {
+  const d = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate()));
+  const add = ((8 - d.getUTCDay()) % 7) || 7;
+  d.setUTCDate(d.getUTCDate() + add);
+  return d;
+}
+
+const start = process.argv[2] ? new Date(process.argv[2] + 'T00:00:00Z') : nextMonday();
+if (start.getUTCDay() !== 1) throw new Error('Start date must be a Monday');
+const weeks = Number(process.argv[3] ?? 8);
+const esc = (s) => s.replaceAll("'", "''");
+const iso = (d) => d.toISOString().slice(0, 10);
+
+const rows = [];
+for (let w = 0; w < weeks; w++) {
+  const monday = new Date(start);
+  monday.setUTCDate(monday.getUTCDate() + 7 * w);
+  const week = rotation[w % rotation.length];
+  week.forEach((dishes, dayIdx) => {
+    dishes.forEach(([name, desc, price, cat], i) => {
+      rows.push(
+        `('${randomUUID()}','${iso(monday)}',${dayIdx + 1},'${esc(name)}',${desc ? `'${esc(desc)}'` : 'NULL'},${price},'${cat}',1,${i})`,
+      );
+    });
+  });
+}
+
+const sql =
+  `-- Generated by db/generate-seed.mjs (${weeks} weeks from ${iso(start)})\n` +
+  `INSERT INTO menu_items (id, week_start, day_of_week, name, description, price_cents, category, is_available, sort_order) VALUES\n` +
+  rows.join(',\n') +
+  ';\n';
+
+writeFileSync(new URL('./seed.sql', import.meta.url), sql);
+console.log(`Wrote db/seed.sql: ${rows.length} menu items, weeks ${iso(start)} … ${weeks} weeks`);
