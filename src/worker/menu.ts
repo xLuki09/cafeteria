@@ -13,7 +13,7 @@ interface MenuRow {
   price_cents: number;
   category: string | null;
   is_available: number;
-  ordered: number;
+  order_id: string | null;
 }
 
 /** Resolves ?week= to a Monday. Defaults to the current week. Returns null if invalid. */
@@ -25,7 +25,7 @@ export function resolveWeek(param: string | undefined): string | null {
 
 export const menu = new Hono<AppEnv>();
 
-// Weekly menu grouped by day. `ordered` marks the caller's own active orders.
+// Weekly menu grouped by day. `orderId` is set when the caller has an active order for the dish.
 menu.get('/', requireAuth(), async (c) => {
   const week = resolveWeek(c.req.query('week'));
   if (!week) return c.json({ error: 'Der Wochenstart muss ein Montag im Format JJJJ-MM-TT sein.' }, 400);
@@ -33,7 +33,7 @@ menu.get('/', requireAuth(), async (c) => {
   const { results } = await c.env.DB
     .prepare(
       `SELECT m.id, m.day_of_week, m.name, m.description, m.price_cents, m.category, m.is_available,
-              EXISTS (SELECT 1 FROM orders o WHERE o.menu_item_id = m.id AND o.user_id = ? AND o.status != 'cancelled') AS ordered
+              (SELECT o.id FROM orders o WHERE o.menu_item_id = m.id AND o.user_id = ? AND o.status != 'cancelled') AS order_id
          FROM menu_items m
         WHERE m.week_start = ?
         ORDER BY m.day_of_week, m.sort_order, m.name`,
@@ -53,7 +53,7 @@ menu.get('/', requireAuth(), async (c) => {
         priceCents: r.price_cents,
         category: r.category,
         isAvailable: r.is_available === 1,
-        ordered: r.ordered === 1,
+        orderId: r.order_id,
       })),
   }));
 

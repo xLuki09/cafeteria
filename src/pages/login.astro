@@ -1,0 +1,8 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import AuthForm from '../components/AuthForm';
+---
+<AuthLayout title="Anmelden" heading="Anmelden">
+  <AuthForm mode="login" client:load />
+  <Fragment slot="footer">Noch kein Konto? <a class="font-bold underline" href="/register">Jetzt registrieren</a></Fragment>
+</AuthLayout>

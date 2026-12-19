@@ -1,12 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Startseite">
-  <main id="main" class="mx-auto max-w-3xl px-5 py-16">
-    <h1 class="text-4xl sm:text-5xl">Mittagessen vorbestellen</h1>
-    <p class="mt-4 max-w-prose text-lg text-ink-soft">
-      Wählen Sie Ihr Essen für die kommende Woche aus. Die Küche sieht morgens, wie viele Portionen sie kochen muss.
-    </p>
-    <p class="mt-8 text-ink-soft">Die Anmeldung folgt in Teil 4.</p>
+<Base title="Mittagessen vorbestellen">
+  <main id="main" class="mx-auto grid min-h-screen max-w-5xl items-center gap-12 px-5 py-12 md:grid-cols-[1.1fr_1fr]">
+    <div>
+      <p class="mb-8 flex items-center gap-2 font-display text-xl font-bold">
+        <span aria-hidden="true" class="grid size-7 place-items-center rounded-full bg-tray"><span class="size-3 rounded-full bg-mustard"></span></span>
+        Kantine
+      </p>
+      <h1 class="text-4xl sm:text-5xl">Mittagessen für die ganze Woche vorbestellen</h1>
+      <p class="mt-5 max-w-prose text-lg text-ink-soft">
+        Sehen Sie den Speiseplan, wählen Sie Ihr Essen bis zum Vortag aus und ändern Sie es bei Bedarf.
+        Die Küche weiß morgens genau, wie viele Portionen sie kochen muss.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/login" class="btn btn-primary">Anmelden</a>
+        <a href="/register" class="btn">Konto erstellen</a>
+      </div>
+    </div>
+
+    <!-- A day ticket, the same shape the teachers will order from -->
+    <div aria-hidden="true" class="mx-auto w-full max-w-sm rotate-1 drop-shadow-[0_6px_0_rgba(27,34,56,0.12)]">
+      <div class="rounded-t-ticket bg-ink px-4 py-3 text-white">
+        <p class="font-display text-xl font-bold">Mittwoch</p>
+      </div>
+      <div class="perforation"></div>
+      <div class="space-y-3 rounded-b-ticket bg-card p-4">
+        <div class="rounded-lg border-2 border-mustard bg-mustard-tint p-3">
+          <p class="font-bold">Hähnchengeschnetzeltes</p>
+          <p class="text-sm text-ink-soft">Champignonrahm, Reis</p>
+          <p class="mt-2 text-sm font-bold text-ink">✓ Bestellt</p>
+        </div>
+        <div class="rounded-lg border-2 border-line p-3">
+          <p class="font-bold">Käsespätzle</p>
+          <p class="text-sm text-ink-soft">Röstzwiebeln, Bergkäse</p>
+        </div>
+        <div class="rounded-lg border-2 border-line p-3">
+          <p class="font-bold">Obstsalat</p>
+          <p class="text-sm text-ink-soft">Saisonales Obst</p>
+        </div>
+      </div>
+    </div>
   </main>
 </Base>

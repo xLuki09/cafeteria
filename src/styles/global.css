@@ -71,6 +71,7 @@
 
   /* Perforated edge used on ticket stubs */
   .perforation {
+    background-color: var(--color-card);
     background-image: radial-gradient(circle at 50% 50%, var(--color-paper) 4px, transparent 4.5px);
     background-size: 16px 12px;
     background-repeat: repeat-x;

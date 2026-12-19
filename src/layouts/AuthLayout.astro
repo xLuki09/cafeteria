@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; heading: string }
+const { title, heading } = Astro.props;
+---
+<Base title={title}>
+  <div class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-10">
+    <a href="/" class="mb-6 flex items-center gap-2 font-display text-xl font-bold">
+      <span aria-hidden="true" class="grid size-7 place-items-center rounded-full bg-tray"><span class="size-3 rounded-full bg-mustard"></span></span>
+      Kantine
+    </a>
+    <main id="main" class="rounded-ticket border-2 border-ink bg-card p-6 sm:p-8">
+      <h1 class="mb-6 text-3xl">{heading}</h1>
+      <slot />
+    </main>
+    <p class="mt-5 text-ink-soft"><slot name="footer" /></p>
+  </div>
+</Base>
