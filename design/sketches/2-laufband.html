@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Skizze 2: Laufband (Slider, Ebenen, dunkel)</title>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
+:root{--char:#2a2523;--plum:#312426;--plum2:#3d2d30;--cream:#f0e4cf;--dim:rgba(240,228,207,.62);--line:rgba(240,228,207,.2);--tomato:#c9573a;--crust:#e0a458}
+*{box-sizing:border-box;margin:0}
+body{background:#161211;color:var(--cream);font-family:"Instrument Sans",sans-serif;font-size:17px;line-height:1.45;padding:40px 0 80px}
+.note{width:1280px;margin:0 auto 14px;color:#9a8f86;font-size:14px}
+.board{width:1280px;margin:0 auto 56px;background:var(--plum);overflow:hidden;position:relative}
+.kitchen{background:var(--char)}
+.disp{font-family:"Big Shoulders Display";font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+/* Laufband */
+.marquee{background:var(--tomato);color:var(--char);overflow:hidden;white-space:nowrap;padding:10px 0;font-family:"Big Shoulders Display";font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.04em}
+.marquee span{display:inline-block;padding-right:34px;animation:run 40s linear infinite}
+.marquee span::after{content:"✦";margin-left:34px}
+@keyframes run{to{transform:translateX(-50%)}}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 48px}
+.logo{font-family:"Big Shoulders Display";font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:.03em}
+nav{display:flex;gap:10px}
+nav a{padding:9px 20px;border-radius:99px;font-weight:600;color:var(--dim)}
+nav a.on{background:var(--cream);color:var(--char)}
+.user{color:var(--dim)}
+.hero{padding:30px 48px 10px;display:flex;justify-content:space-between;align-items:flex-end}
+.hero h1{font-size:150px}
+.hero h1 em{font-style:normal;color:var(--tomato)}
+.ctrl{display:flex;gap:10px;align-items:center}
+.circle{width:58px;height:58px;border:1.5px solid var(--cream);border-radius:50%;display:grid;place-items:center;font-size:24px}
+.ctrl p{margin-right:14px;color:var(--dim);text-align:right}
+/* Slider */
+.slider{display:flex;gap:20px;padding:22px 48px 70px;overflow:hidden}
+.card{flex:0 0 300px;background:var(--plum2);border-radius:6px;overflow:hidden;opacity:.7}
+.card.on{opacity:1;flex-basis:420px;outline:2px solid var(--cream)}
+.ph{height:150px;background:repeating-linear-gradient(135deg,#4a3a3d 0 10px,#43343a 10px 20px);display:grid;place-items:center;color:var(--dim);font-size:14px}
+.card.on .ph{height:190px}
+.card .c{padding:18px 20px 20px}
+.card h3{font-size:44px;margin-bottom:4px}
+.card .d{color:var(--dim);font-size:15px;margin-bottom:12px}
+.mini{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:16px}
+.mini b{font-weight:600}
+.mini.ord{color:var(--crust)}
+.card .btnrow{display:grid;gap:8px;margin-top:16px}
+.pill{display:block;text-align:center;border-radius:99px;padding:12px;font-weight:700;border:1.5px solid var(--cream)}
+.pill.fill{background:var(--cream);color:var(--char)}
+.pill.ok{background:var(--crust);border-color:var(--crust);color:var(--char)}
+/* Footer-Ebene */
+.layer{position:absolute;left:0;right:0;bottom:0;background:var(--cream);color:var(--char);border-radius:26px 26px 0 0;padding:20px 48px 24px;display:flex;justify-content:space-between;align-items:center}
+.layer .t{font-size:18px}
+.layer b{font-family:"Big Shoulders Display";font-weight:800;font-size:44px;margin:0 8px;vertical-align:-4px}
+.layer .pill{border-color:var(--char);padding:12px 26px}
+.pad{height:96px}
+/* Küche */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:22px 48px 0}
+.tile{border:1.5px solid var(--line);border-radius:6px;padding:22px 24px 24px;background:var(--plum)}
+.tile .n{font-family:"Big Shoulders Display";font-weight:800;font-size:150px;line-height:.85;color:var(--crust)}
+.tile h3{font-size:36px;margin-top:8px}
+.tile small{color:var(--dim)}
+.tile ul{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;columns:2;list-style:none;font-size:16px}
+.tile li{padding:2px 0}
+.tile.big{grid-column:span 2}
+.tile.big ul{columns:4}
+.bon{margin:30px 48px 48px;border:1.5px dashed var(--line);padding:14px 20px;color:var(--dim);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<p class="note">Skizze 2, Laufband: Brotnamen-Laufband, Tage als Slider-Karten, die gewählte Karte wächst, die Wochensumme schiebt sich als Ebene von unten ins Bild (wie der Footer der Referenz). Akzente: Tomatenrot und Krustenorange.</p>
+
+<section class="board">
+  <div class="marquee"><span>Käsespätzle ✦ Hähnchengeschnetzeltes ✦ Obstsalat ✦ Linseneintopf ✦ Gemüsepfanne ✦ Fischstäbchen ✦ Pfannkuchen ✦ Quarkspeise ✦ Käsespätzle ✦ Hähnchengeschnetzeltes ✦ Obstsalat ✦ Linseneintopf ✦ Gemüsepfanne ✦ Fischstäbchen ✦ Pfannkuchen ✦ Quarkspeise</span></div>
+  <header>
+    <div class="logo">Kantine</div>
+    <nav><a class="on">Speiseplan</a><a>Meine Bestellungen</a></nav>
+    <div class="user">Berta Beispiel · Abmelden</div>
+  </header>
+  <div class="hero">
+    <h1 class="disp">Diese Woche<br><em>auf dem Tisch</em></h1>
+    <div class="ctrl"><p>21. bis 25.<br>Dezember 2026</p><div class="circle">←</div><div class="circle">→</div></div>
+  </div>
+  <div class="slider">
+    <article class="card">
+      <div class="ph">Foto: Montag</div>
+      <div class="c"><h3 class="disp">Montag</h3><p class="d">21. Dezember</p>
+        <div class="mini"><span>Spaghetti Bolognese</span><b>4,50 €</b></div>
+        <div class="mini"><span>Gemüselasagne</span><b>4,50 €</b></div>
+        <div class="mini"><span>Gemischter Salat</span><b>2,50 €</b></div></div>
+    </article>
+    <article class="card on">
+      <div class="ph">Foto: Käsespätzle</div>
+      <div class="c"><h3 class="disp">Dienstag</h3><p class="d">22. Dezember · morgen</p>
+        <div class="mini"><span>Hähnchengeschnetzeltes</span><b>5,20 €</b></div>
+        <div class="mini ord"><span>✓ Käsespätzle</span><b>4,80 €</b></div>
+        <div class="mini"><span>Obstsalat</span><b>2,30 €</b></div>
+        <div class="btnrow"><span class="pill fill">Hähnchengeschnetzeltes bestellen</span><span class="pill ok">Käsespätzle bestellt · Stornieren</span><span class="pill fill">Obstsalat bestellen</span></div></div>
+    </article>
+    <article class="card">
+      <div class="ph">Foto: Mittwoch</div>
+      <div class="c"><h3 class="disp">Mittwoch</h3><p class="d">23. Dezember</p>
+        <div class="mini"><span>Currywurst</span><b>4,50 €</b></div>
+        <div class="mini"><span>Linseneintopf</span><b>4,20 €</b></div>
+        <div class="mini"><span>Karottenrohkost</span><b>2,30 €</b></div></div>
+    </article>
+  </div>
+  <div class="pad"></div>
+  <div class="layer"><div class="t">Ihre Woche:<b>2</b>Gerichte,<b>9,00 €</b></div><span class="pill">Meine Bestellungen</span></div>
+</section>
+
+<section class="board kitchen">
+  <div class="marquee" style="background:var(--crust)"><span>Dienstag ✦ 38 Portionen ✦ 31 Personen ✦ Dienstag ✦ 38 Portionen ✦ 31 Personen ✦ Dienstag ✦ 38 Portionen ✦ 31 Personen ✦ Dienstag ✦ 38 Portionen ✦ 31 Personen</span></div>
+  <header>
+    <div class="logo">Kantine Küche</div>
+    <nav><a class="on">Tag</a><a>Woche</a></nav>
+    <div class="user">Küche Test · Abmelden</div>
+  </header>
+  <div class="hero" style="padding-bottom:0">
+    <h1 class="disp" style="font-size:110px">Dienstag,<br>22. Dezember</h1>
+    <div class="ctrl"><span class="pill" style="padding:12px 22px">Drucken</span><div class="circle">←</div><div class="circle">→</div></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="n">17</div><h3 class="disp">Hähnchen&shy;geschnetzeltes</h3><small>Hauptgericht</small></div>
+    <div class="tile big"><div class="n">14</div><h3 class="disp">Käsespätzle</h3><small>Vegetarisch</small>
+      <ul><li>Anna Berger</li><li>Berta Beispiel</li><li>Claudia Testfrau</li><li>Daniel Weiß</li><li>Elif Kaya</li><li>Frank Moser</li><li>Gisela Braun</li><li>Hannes Roth</li></ul></div>
+    <div class="tile"><div class="n">7</div><h3 class="disp">Obstsalat</h3><small>Dessert</small></div>
+  </div>
+  <div class="bon"><span>Stand 11:42 Uhr, aktualisiert sich jede Minute</span><span>Alle Namen anzeigen</span></div>
+</section>
+</body>
+</html>

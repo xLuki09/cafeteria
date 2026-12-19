@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Skizze 3: Mehl (hell, Katalog mit Fotos)</title>
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
+:root{--flour:#efe7d8;--paper:#f7f1e6;--plum:#312426;--char:#2a2523;--dim:rgba(49,36,38,.66);--line:rgba(49,36,38,.22);--olive:#66733f;--crust:#c47a2c}
+*{box-sizing:border-box;margin:0}
+body{background:#cfc6b6;color:var(--plum);font-family:"Instrument Sans",sans-serif;font-size:17px;line-height:1.45;padding:40px 0 80px}
+.note{width:1280px;margin:0 auto 14px;color:#6d6558;font-size:14px}
+.board{width:1280px;margin:0 auto 56px;background:var(--flour);overflow:hidden}
+.serif{font-family:"Young Serif",serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 56px;border-bottom:1.5px solid var(--plum)}
+.logo{font-family:"Young Serif";font-size:28px}
+nav{display:flex;gap:34px;font-weight:600}
+nav a.on{border-bottom:2px solid var(--plum);padding-bottom:3px}
+.user{color:var(--dim)}
+.wrap{display:grid;grid-template-columns:350px 1fr;min-height:760px}
+aside{border-right:1.5px solid var(--plum);padding:40px 32px 40px 56px}
+aside h1{font-size:42px;margin-bottom:6px}
+aside .sub{color:var(--dim);margin-bottom:34px}
+.dl{list-style:none}
+.dl li{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;gap:12px;border-top:1px solid var(--line);font-family:"Young Serif";font-size:28px;color:var(--dim)}
+.dl li small{font-family:"Instrument Sans";font-size:14px}
+.dl li.on{background:var(--plum);color:var(--flour);padding:14px 14px 14px 18px;margin:0 -14px 0 -18px}
+.dl li.has::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--crust);margin-left:10px}
+.wk{margin-top:30px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--plum);border-radius:3px;padding:8px 12px;font-weight:600;font-size:15px;white-space:nowrap}
+main{padding:40px 56px 48px;display:grid;gap:26px;align-content:start}
+.dish{display:grid;grid-template-columns:260px 1fr 170px;gap:28px;align-items:stretch;background:var(--paper);border:1.5px solid var(--plum)}
+.photo{background:repeating-linear-gradient(45deg,#d9cfbc 0 12px,#d0c5b0 12px 24px);display:grid;place-items:center;color:var(--dim);font-size:14px;min-height:190px;border-right:1.5px solid var(--plum)}
+.dish .b{padding:22px 0}
+.dish h2{font-size:38px;margin-bottom:6px}
+.dish p{color:var(--dim)}
+.cat{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;border:1.5px solid var(--olive);color:var(--olive);padding:3px 12px;border-radius:99px}
+.buy{padding:22px 24px 22px 0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.price{font-family:"Young Serif";font-size:34px}
+.go{background:var(--plum);color:var(--flour);padding:13px 22px;font-weight:700;border-radius:3px}
+.dish.ordered{background:var(--plum);color:var(--flour)}
+.dish.ordered .photo{border-color:var(--flour)}
+.dish.ordered p{color:rgba(239,231,216,.7)}
+.dish.ordered .cat{border-color:var(--crust);color:#f1b366}
+.dish.ordered .go{background:none;border:1.5px solid var(--flour)}
+.stamp{font-weight:700;color:#f1b366;margin-bottom:6px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 0;padding-top:18px;border-top:1.5px solid var(--plum);font-size:19px}
+.bar b{font-family:"Young Serif";font-weight:400;font-size:30px}
+/* Küche */
+.k{padding:40px 56px 56px}
+.khead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.khead h1{font-size:60px}
+.stats{display:flex;gap:44px;margin-bottom:28px}
+.stats div{color:var(--dim)}
+.stats b{display:block;font-family:"Young Serif";font-weight:400;font-size:54px;color:var(--plum);line-height:1}
+.tix{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tix article{background:var(--plum);color:var(--flour);padding:24px 26px 26px;position:relative}
+.tix article::before,.tix article::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--flour)}
+.tix article::before{left:-11px}.tix article::after{right:-11px}
+.tix .n{font-family:"Young Serif";font-size:112px;line-height:.9;color:#f1b366}
+.tix h3{font-family:"Young Serif";font-weight:400;font-size:30px;margin-top:10px;line-height:1.08}
+.tix small{color:rgba(239,231,216,.65)}
+.tix ul{list-style:none;margin-top:16px;padding-top:12px;border-top:1px dashed rgba(239,231,216,.4);font-size:16px}
+.tix li{padding:2px 0}
+.tools{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<p class="note">Skizze 3, Mehl: hell und ruhig, Katalog-Layout mit großen Foto-Plätzen (hier gestreifte Platzhalter), Tage als Liste links, bestelltes Gericht kippt auf Pflaumenbraun. Küche: Bons mit Lochung.</p>
+
+<section class="board">
+  <header>
+    <div class="logo">Kantine</div>
+    <nav><a class="on">Speiseplan</a><a>Meine Bestellungen</a></nav>
+    <div class="user">Berta Beispiel · Abmelden</div>
+  </header>
+  <div class="wrap">
+    <aside>
+      <h1 class="serif">Speiseplan</h1>
+      <p class="sub">21. bis 25. Dezember 2026</p>
+      <ul class="dl">
+        <li>Montag <small>21.12.</small></li>
+        <li class="on has">Dienstag <small>22.12.</small></li>
+        <li>Mittwoch <small>23.12.</small></li>
+        <li>Donnerstag <small>24.12.</small></li>
+        <li>Freitag <small>25.12.</small></li>
+      </ul>
+      <div class="wk"><span class="chip">← Woche</span><span class="chip">Heute</span><span class="chip">Woche →</span></div>
+    </aside>
+    <main>
+      <article class="dish">
+        <div class="photo">Foto: Hähnchengeschnetzeltes</div>
+        <div class="b"><h2 class="serif">Hähnchen&shy;geschnetzeltes</h2><p>Champignonrahm, Reis</p><span class="cat">Hauptgericht</span></div>
+        <div class="buy"><span class="price">5,20 €</span><span class="go">Bestellen</span></div>
+      </article>
+      <article class="dish ordered">
+        <div class="photo" style="background:repeating-linear-gradient(45deg,#4a3a3d 0 12px,#43343a 12px 24px);color:rgba(239,231,216,.6)">Foto: Käsespätzle</div>
+        <div class="b"><h2 class="serif">Käsespätzle</h2><p>Röstzwiebeln, Bergkäse</p><span class="cat">Vegetarisch</span></div>
+        <div class="buy"><div style="text-align:right"><div class="stamp">✓ Bestellt</div><span class="price">4,80 €</span></div><span class="go">Stornieren</span></div>
+      </article>
+      <article class="dish">
+        <div class="photo">Foto: Obstsalat</div>
+        <div class="b"><h2 class="serif">Obstsalat</h2><p>Saisonales Obst</p><span class="cat">Dessert</span></div>
+        <div class="buy"><span class="price">2,30 €</span><span class="go">Bestellen</span></div>
+      </article>
+      <div class="bar"><span>Diese Woche bestellt: <b>2 Gerichte</b>, zusammen <b>9,00 €</b></span><span class="chip">Meine Bestellungen</span></div>
+    </main>
+  </div>
+</section>
+
+<section class="board">
+  <header>
+    <div class="logo">Kantine · Küche</div>
+    <nav><a class="on">Tag</a><a>Woche</a></nav>
+    <div class="user">Küche Test · Abmelden</div>
+  </header>
+  <div class="k">
+    <div class="khead"><h1 class="serif">Dienstag,<br>22. Dezember</h1><div class="tools"><span class="chip">← Tag</span><span class="chip">Tag →</span><span class="chip">Drucken</span></div></div>
+    <div class="stats"><div><b>38</b>Portionen</div><div><b>31</b>Personen</div></div>
+    <div class="tix">
+      <article><div class="n">17</div><h3>Hähnchengeschnetzeltes</h3><small>Hauptgericht</small></article>
+      <article><div class="n">14</div><h3>Käsespätzle</h3><small>Vegetarisch</small>
+        <ul><li>Anna Berger</li><li>Berta Beispiel</li><li>Claudia Testfrau</li><li>Daniel Weiß</li><li>Elif Kaya</li><li>Frank Moser</li></ul></article>
+      <article><div class="n">7</div><h3>Obstsalat</h3><small>Dessert</small></article>
+    </div>
+  </div>
+</section>
+</body>
+</html>
