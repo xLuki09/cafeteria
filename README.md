@@ -37,6 +37,35 @@ node scripts/create-worker.mjs "Küche" kueche@schule.de 'password' --remote
 
 `.github/workflows/deploy.yml` does the same on every push to `main`. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` first. (The workflow has not been run yet.)
 
+## Project structure
+
+```
+.
+├── src/
+│   ├── pages/          Astro pages: index, login, register, menu, my-orders, dashboard
+│   ├── layouts/        Base page shell and the centred auth layout
+│   ├── components/     React screens: WeekMenu, MyOrders (teachers), Dashboard (kitchen),
+│   │                   AuthForm, AppFrame (session guard + header)
+│   ├── lib/            Frontend API client, types and German formatting
+│   ├── shared/         Date logic used by both frontend and Worker (incl. the order cutoff)
+│   ├── styles/         Tailwind setup and design tokens (colours, fonts, ticket look)
+│   └── worker/         Cloudflare Worker API (Hono)
+│       ├── index.ts          app entry, routing
+│       ├── auth.ts           register / login / logout / me
+│       ├── menu.ts           weekly menu + menu management (workers)
+│       ├── orders.ts         teacher orders: create, list, cancel
+│       ├── worker-orders.ts  kitchen day and week views
+│       ├── crypto.ts         PBKDF2 password hashing, JWT
+│       └── middleware.ts     auth/role guard, same-origin check
+├── db/
+│   ├── migrations/     D1 schema (apply with wrangler)
+│   └── generate-seed.mjs   builds db/seed.sql, a rotating 4-week menu
+├── scripts/            create-worker.mjs (kitchen accounts)
+├── .github/workflows/  deploy.yml (tests, build, migrate, deploy on push to main)
+├── wrangler.jsonc      Worker + D1 + static assets config
+└── astro.config.mjs    static build, dev proxy to the Worker
+```
+
 ## Rules and assumptions
 
 - **Order cutoff:** meals can be ordered or cancelled until the day before (Europe/Berlin). Change `isOrderable` in `src/shared/dates.ts` for a different rule.
