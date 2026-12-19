@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+
+/* Design tokens: the canteen meal ticket */
+@theme {
+  --color-ink: #1b2238;
+  --color-ink-soft: #4a5370;
+  --color-paper: #edf0f3;
+  --color-card: #fbfcfd;
+  --color-line: #c9d0da;
+  --color-tray: #0e6b68;
+  --color-tray-dark: #0a504e;
+  --color-tray-tint: #d5ebe9;
+  --color-mustard: #e6b422;
+  --color-mustard-tint: #fbefc4;
+  --color-brick: #a63d2f;
+  --color-brick-tint: #f6dcd7;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --radius-ticket: 0.75rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 2.75rem; padding: .5rem 1.1rem;
+    border-radius: .5rem; font-weight: 700;
+    border: 2px solid var(--color-ink);
+    background: var(--color-card); color: var(--color-ink);
+    cursor: pointer; transition: background-color .15s, transform .1s;
+  }
+  .btn:hover { background: var(--color-tray-tint); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-primary { background: var(--color-tray); border-color: var(--color-tray-dark); color: #fff; }
+  .btn-primary:hover { background: var(--color-tray-dark); }
+  .field {
+    width: 100%; min-height: 2.75rem; padding: .5rem .75rem;
+    border: 2px solid var(--color-line); border-radius: .5rem; background: #fff;
+  }
+  .field:focus { border-color: var(--color-tray); }
+
+  /* Perforated edge used on ticket stubs */
+  .perforation {
+    background-image: radial-gradient(circle at 50% 50%, var(--color-paper) 4px, transparent 4.5px);
+    background-size: 16px 12px;
+    background-repeat: repeat-x;
+    height: 12px;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "kantine-vorbestellung",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "worker:dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply kantine --local",
+    "db:migrate:remote": "wrangler d1 migrations apply kantine --remote",
+    "db:seed:local": "wrangler d1 execute kantine --local --file=db/seed.sql",
+    "typecheck": "astro check && tsc --noEmit -p tsconfig.worker.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "hono": "^5.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}
