@@ -63,3 +63,26 @@ export interface MyOrder {
   cancellable: boolean;
   item: { id: string; name: string; description: string | null; priceCents: number; category: string | null };
 }
+
+export interface DayItem {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  isAvailable: boolean;
+  count: number;
+  people: string[];
+}
+
+export interface WorkerDay {
+  date: string;
+  weekday: number;
+  items: DayItem[];
+  totalPortions: number;
+  totalPeople: number;
+}
+
+export interface WeekSummary {
+  week: string;
+  days: { day: number; date: string; totalPortions: number; items: { id: string; name: string; category: string | null; count: number }[] }[];
+}

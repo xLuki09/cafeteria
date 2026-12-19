@@ -78,3 +78,10 @@
     height: 12px;
   }
 }
+
+@media print {
+  html { background: #fff; font-size: 14px; }
+  .no-print { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  .print-plain { border: 1px solid #000 !important; box-shadow: none !important; background: #fff !important; break-inside: avoid; }
+}
