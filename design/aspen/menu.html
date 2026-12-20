@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speiseplan, Kantine</title>
+<link rel="stylesheet" href="assets/aspen.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div id="header"></div>
+
+<main id="main">
+  <div class="grid cols-2">
+    <div class="cell cell--bottom" style="min-height:300px"><h1 class="wordmark wordmark--sub">Speiseplan</h1></div>
+    <div class="cell controls">
+      <div>
+        <p class="statement" id="range" aria-live="polite"></p>
+        <p class="statement" style="margin-top:12px" id="sum" aria-live="polite"></p>
+      </div>
+      <div class="control-row" role="group" aria-label="Woche wechseln">
+        <div class="btn-cell cell"><button class="btn btn--ghost" type="button" id="prev">Vorherige Woche</button></div>
+        <div class="btn-cell cell"><button class="btn btn--ghost" type="button" id="now">Diese Woche</button></div>
+        <div class="btn-cell cell"><button class="btn btn--ghost" type="button" id="next">Nächste Woche</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="msg" aria-live="polite"></div>
+
+  <div class="grid cols-5 tablist5" role="tablist" aria-label="Wochentag" id="days" style="border-top:1px solid var(--border)"></div>
+  <section id="panel" role="tabpanel" tabindex="-1"></section>
+
+  <div class="grid cols-3" style="border-top:1px solid var(--border)" id="foot"></div>
+</main>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/aspen.js"></script>
+<script src="assets/page-menu.js"></script>
+</body>
+</html>

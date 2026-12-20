@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kantine, Mittagessen vorbestellen</title>
+<link rel="stylesheet" href="assets/aspen.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div id="header"></div>
+
+<main id="main">
+  <!-- Hero: 2 x 2 Zellen, genau wie in design.json -->
+  <section class="hero" aria-label="Startseite">
+    <div class="cell cell--bottom">
+      <h1 class="wordmark">Kantine</h1>
+    </div>
+    <div class="cell cell--flush"><canvas class="halftone" data-halftone="plate" data-shape="a"></canvas></div>
+    <div class="cell cell--flush"><canvas class="halftone" data-halftone="blobs" data-shape="b"></canvas></div>
+    <div class="hero-br">
+      <div class="cell cell--inverse cell--col">
+        <p class="statement">Mittagessen für die ganze Woche vorbestellen. Ändern oder stornieren geht bis zum Vortag.</p>
+        <a class="cta-row" href="login.html"><span class="cta-label">Jetzt anmelden</span><svg class="arrow arrow--sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
+      </div>
+      <div class="cell cell--accent">
+        <p class="statement">Die Küche kocht nicht auf Verdacht. Sie bestellen, sie plant.</p>
+        <p class="statement" style="margin-top:40px">Diese Woche auf dem Plan:</p>
+        <div class="marquee" id="dishes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-zahlen">
+    <h2 id="h-zahlen" class="sr">In Zahlen</h2>
+    <div class="grid cols-3" style="border-top:1px solid var(--border)">
+      <div class="cell stat"><span class="wordmark wordmark--num" id="n-dishes"></span><p class="statement">Gerichte in der Woche, drei pro Tag</p></div>
+      <div class="cell stat"><span class="wordmark wordmark--num" id="n-days"></span><p class="statement">Küchentage, Montag bis Freitag</p></div>
+      <div class="cell stat"><span class="wordmark wordmark--num" id="n-lead"></span><p class="statement">Tag Vorlauf bis zur Bestellfrist</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ablauf">
+    <div class="grid cols-2" style="border-top:1px solid var(--border)">
+      <div class="cell cell--bottom" style="min-height:200px"><h2 id="h-ablauf" class="wordmark wordmark--sub">So geht’s</h2></div>
+      <div class="cell"><p class="statement" style="max-width:34ch">Für Lehrkräfte und Küche. Vier Schritte, kein Papier, keine Listen auf dem Flur.</p></div>
+    </div>
+    <ol class="grid cols-4 steps" style="list-style:none;border-top:1px solid var(--border)">
+      <li class="cell"><span class="num-label">01</span><p class="statement">Konto erstellen oder anmelden.</p></li>
+      <li class="cell"><span class="num-label">02</span><p class="statement">Im Speiseplan pro Tag ein oder mehrere Gerichte wählen.</p></li>
+      <li class="cell"><span class="num-label">03</span><p class="statement">Bis zum Vortag ändern oder stornieren.</p></li>
+      <li class="cell"><span class="num-label">04</span><p class="statement">Die Küche sieht morgens Portionen und Namen und kocht passend.</p></li>
+    </ol>
+  </section>
+
+  <section aria-label="Einstieg" class="grid cols-2" style="border-top:1px solid var(--border)">
+    <div class="cell btn-cell"><a class="btn" href="login.html"><span>Anmelden</span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></div>
+    <div class="cell btn-cell"><a class="btn btn--accent" href="login.html?mode=register"><span>Konto erstellen</span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></div>
+  </section>
+</main>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/aspen.js"></script>
+<script src="assets/page-index.js"></script>
+</body>
+</html>

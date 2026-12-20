@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anmelden, Kantine</title>
+<link rel="stylesheet" href="assets/aspen.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div id="header"></div>
+
+<main id="main">
+  <div class="grid cols-2">
+    <div class="cell cell--bottom" style="min-height:420px"><h1 class="wordmark wordmark--sub" id="title">Anmelden</h1></div>
+    <div style="border-bottom:1px solid var(--border)">
+      <div class="tablist" role="tablist" aria-label="Anmelden oder registrieren" style="grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)">
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="form" type="button" style="border-right:1px solid var(--border)"><span>Anmelden</span></button>
+        <button class="tab" role="tab" id="tab-register" aria-selected="false" aria-controls="form" type="button" tabindex="-1"><span>Konto erstellen</span></button>
+      </div>
+      <div id="msg" aria-live="polite"></div>
+      <form id="form" class="form-grid" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="cell" id="row-name" hidden style="border-right:0">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" aria-describedby="name-hint">
+          <p class="hint" id="name-hint">So sieht die Küche, wer bestellt hat.</p>
+        </div>
+        <div class="cell" style="border-right:0">
+          <label for="email">E-Mail-Adresse</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+        </div>
+        <div class="cell" style="border-right:0">
+          <label for="password">Passwort</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="pw-hint">
+          <p class="hint" id="pw-hint" hidden>Mindestens 8 Zeichen.</p>
+        </div>
+        <div class="cell btn-cell" style="border-right:0"><button class="btn" type="submit" id="submit"><span>Anmelden</span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button></div>
+      </form>
+      <div class="cell cell--inverse" style="border-right:0">
+        <p class="statement">Zum Ausprobieren: zwei Demo-Konten.</p>
+        <div class="grid cols-2" style="margin:20px calc(var(--cell-pad)*-1) calc(var(--cell-pad)*-1);border-top:1px solid var(--text-on-inverse)">
+          <button class="btn btn--ghost" type="button" data-demo="teacher" style="border-right:1px solid var(--text-on-inverse)"><span>Als Lehrkraft</span><svg class="arrow arrow--sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
+          <button class="btn btn--ghost" type="button" data-demo="worker"><span>Als Küche</span><svg class="arrow arrow--sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/aspen.js"></script>
+<script src="assets/page-login.js"></script>
+</body>
+</html>

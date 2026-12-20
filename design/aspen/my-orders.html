@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meine Bestellungen, Kantine</title>
+<link rel="stylesheet" href="assets/aspen.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div id="header"></div>
+
+<main id="main">
+  <div class="grid cols-2">
+    <div class="cell cell--bottom" style="min-height:300px"><h1 class="wordmark wordmark--sub">Bestellungen</h1></div>
+    <div class="cell controls">
+      <div>
+        <p class="statement">Alles, was Sie ab heute bestellt haben.</p>
+        <p class="statement" style="margin-top:12px" id="sum" aria-live="polite"></p>
+      </div>
+      <div class="control-row" style="grid-template-columns:1fr">
+        <div class="btn-cell cell"><a class="btn btn--ghost" href="menu.html"><span>Zum Speiseplan</span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+  <div id="list" style="border-top:1px solid var(--border)"></div>
+</main>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/aspen.js"></script>
+<script src="assets/page-orders.js"></script>
+</body>
+</html>

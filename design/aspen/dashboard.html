@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Küche, Kantine</title>
+<link rel="stylesheet" href="assets/aspen.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div id="header"></div>
+
+<main id="main">
+  <div class="grid cols-2 no-print">
+    <div class="cell cell--bottom" style="min-height:300px"><h1 class="wordmark wordmark--sub">Küche</h1></div>
+    <div class="cell controls">
+      <div>
+        <p class="statement" id="heading" aria-live="polite"></p>
+        <p class="small" style="margin-top:12px" id="stand"></p>
+      </div>
+      <div class="control-row" role="tablist" aria-label="Ansicht">
+        <button class="tab" role="tab" id="tab-tag" aria-selected="true" aria-controls="view" data-view="tag" type="button"><span>Tag</span></button>
+        <button class="tab" role="tab" id="tab-woche" aria-selected="false" aria-controls="view" data-view="woche" type="button" tabindex="-1"><span>Woche</span></button>
+        <button class="tab" role="tab" id="tab-plan" aria-selected="false" aria-controls="view" data-view="plan" type="button" tabindex="-1"><span>Speiseplan pflegen</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="msg" aria-live="polite" class="no-print"></div>
+  <section id="view" role="tabpanel" aria-labelledby="tab-tag" tabindex="-1"></section>
+</main>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/aspen.js"></script>
+<script src="assets/page-dashboard.js"></script>
+</body>
+</html>
