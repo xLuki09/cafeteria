@@ -1,8 +1,9 @@
 name: Deploy
 
+# Läuft nur manuell (Actions > Deploy > Run workflow), sobald die Secrets
+# CLOUDFLARE_API_TOKEN und CLOUDFLARE_ACCOUNT_ID gesetzt sind.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   deploy:
